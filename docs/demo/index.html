@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  NISG 2026 MeldeKompass · Version 1.2.0 · Stand 23.10.2026
+  NISG 2026 MeldeKompass · Version 1.2.1 · Stand 31.10.2026
   © 2026 Thomas Eder. Kostenlos nutzbar, ohne Gewährleistung.
   Weitergabe nur unverändert und unentgeltlich; Nutzungsbedingungen siehe „Über dieses Werkzeug“.
   Orientierungshilfe zu NISG 2026, NISV 2026 und DVO (EU) 2024/2690. Keine Rechtsberatung.
@@ -566,7 +566,7 @@ div.interim p{flex:1 1 260px;margin:0}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="inner"><span><a href="https://nisg-meldekompass.at" target="_blank" rel="noopener noreferrer"><strong>nisg-meldekompass.at</strong></a></span><span>NISG 2026 MeldeKompass · Version 1.2.0 · Stand 23.10.2026</span></div></div>
+<div class="topbar"><div class="inner"><span><a href="https://nisg-meldekompass.at" target="_blank" rel="noopener noreferrer"><strong>nisg-meldekompass.at</strong></a></span><span>NISG 2026 MeldeKompass · Version 1.2.1 · Stand 31.10.2026</span></div></div>
 <div class="wrap">
   <header>
     <span class="eyebrow">NIS2 · NISV 2026 · DVO (EU) 2024/2690</span>
@@ -630,7 +630,7 @@ div.interim p{flex:1 1 260px;margin:0}
     <summary>Über dieses Werkzeug, rechtliche Hinweise und Datenschutz</summary>
     <div class="cols">
       <section><h3>Versionsstand</h3>
-        <p>NISG 2026 MeldeKompass, Version 1.2.0, Stand 23.10.2026. Rechtsstand siehe „Meldewege, Fristen und Rechtsstand“.</p></section>
+        <p>NISG 2026 MeldeKompass, Version 1.2.1, Stand 31.10.2026. Rechtsstand siehe „Meldewege, Fristen und Rechtsstand“.</p></section>
       <section><h3>Autor und Kontakt</h3>
         <p>Der MeldeKompass wird von Thomas Eder entwickelt und gepflegt. Rückmeldungen und Fragen gerne per E-Mail:</p>
         <ul><li>Website: <a href="https://nisg-meldekompass.at" target="_blank" rel="noopener noreferrer">nisg-meldekompass.at</a></li>
@@ -668,7 +668,7 @@ div.interim p{flex:1 1 260px;margin:0}
 </div>
 <footer class="sitefoot"><div class="inner">
   <span><strong>© 2026 Thomas Eder</strong> · kostenlos nutzbar, ohne Gewährleistung</span>
-  <span>Version 1.2.0 · Stand 23.10.2026 · <a href="https://nisg-meldekompass.at" target="_blank" rel="noopener noreferrer">nisg-meldekompass.at</a> · <a href="mailto:kontakt@nisg-meldekompass.at">Feedback: kontakt@nisg-meldekompass.at</a> · <a href="#impressum">Impressum</a></span>
+  <span>Version 1.2.1 · Stand 31.10.2026 · <a href="https://nisg-meldekompass.at" target="_blank" rel="noopener noreferrer">nisg-meldekompass.at</a> · <a href="mailto:kontakt@nisg-meldekompass.at">Feedback: kontakt@nisg-meldekompass.at</a> · <a href="#impressum">Impressum</a></span>
   <p class="sub">Orientierungshilfe zu NISG 2026, NISV 2026 und DVO (EU) 2024/2690. Keine Rechtsberatung. Läuft vollständig lokal, Daten bleiben im gewählten Ordner.</p>
 </div></footer>
 <script>
@@ -954,13 +954,13 @@ const CSIRT = {
 const FORMS_PAGE = "https://www.bundesamt-cybersicherheit.gv.at/501/start.html";
 const FORMBASE = "https://www.bundesamt-cybersicherheit.gv.at/501/files/275-2026-formular-";
 const FORMS = {
-  fw:["Frühwarnung", FORMBASE+"fruehwarnung-v20260914-web.pdf"],
-  meld:["Meldung", FORMBASE+"meldung-v20260914-web.pdf"],
-  zb:["Zwischenbericht", FORMBASE+"zwischenbericht-v20260914-web.pdf"],
-  fb:["Fortschrittsbericht", FORMBASE+"fortschrittsbericht-v20260914-web.pdf"],
-  ab:["Abschlussbericht", FORMBASE+"abschlussbericht-v20260914-web.pdf"],
-  wr:["Widerruf", FORMBASE+"widerruf-v20260914-web.pdf"],
-  fm:["Freiwillige Meldung", FORMBASE+"freiwillige-meldung-v20260914-web.pdf"]
+  fw:["Frühwarnung", FORMBASE+"fruehwarnung-v20261027-web.pdf"],
+  meld:["Meldung", FORMBASE+"meldung-v20261027-web.pdf"],
+  zb:["Zwischenbericht", FORMBASE+"zwischenbericht-v20261027-web.pdf"],
+  fb:["Fortschrittsbericht", FORMBASE+"fortschrittsbericht-v20261027-web.pdf"],
+  ab:["Abschlussbericht", FORMBASE+"abschlussbericht-v20261027-web.pdf"],
+  wr:["Widerruf", FORMBASE+"widerruf-v20261027-web.pdf"],
+  fm:["Freiwillige Meldung", FORMBASE+"freiwillige-meldung-v20261027-web.pdf"]
 };
 const extLink = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 const formLinks = keys => keys.map(k=>extLink(FORMS[k][1], `Formular ${FORMS[k][0]} (PDF)`)).join(" · ");
@@ -1301,7 +1301,7 @@ const ALSO = [
            V0001_<Datum>.txt                    je Speicherung eine neue Datei
    Jede Datei ist lesbarer Text mit einem maschinenlesbaren Block am Ende.
    ===================================================================== */
-const TOOL = {name:"NISG 2026 MeldeKompass", version:"1.2.0", date:"23.10.2026", copyright:"© 2026 Thomas Eder"};
+const TOOL = {name:"NISG 2026 MeldeKompass", version:"1.2.1", date:"31.10.2026", copyright:"© 2026 Thomas Eder"};
 const DATA_DIR = "NIS-Daten";
 const MARK_START = "### MASCHINENLESBARE DATEN – BITTE NICHT VERÄNDERN ###";
 const MARK_END = "### ENDE DER DATEN ###";
