@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  NISG 2026 MeldeKompass · Version 1.2.1 · Stand 31.10.2026
+  NISG 2026 MeldeKompass · Version 1.2.2 · Stand 03.12.2026
   © 2026 Thomas Eder. Kostenlos nutzbar, ohne Gewährleistung.
   Weitergabe nur unverändert und unentgeltlich; Nutzungsbedingungen siehe „Über dieses Werkzeug“.
   Orientierungshilfe zu NISG 2026, NISV 2026 und DVO (EU) 2024/2690. Keine Rechtsberatung.
@@ -10,7 +10,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pm7uYxkW6j0ULwk8JN97bSx3MaGAwlQeiHEC3f45OSc='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Thomas Eder">
 <meta name="description" content="Vorbereitung, Prüfung und versionierte Erfassung meldepflichtiger Cybersicherheitsvorfälle nach NISG 2026, NISV 2026 und DVO (EU) 2024/2690.">
@@ -97,6 +97,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .result.warn{--tone:var(--warn);--tone-bg:var(--warn-bg)}
 .verdict{font-family:var(--f-mono);font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--tone)}
 .result ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:6px}
+/* Hinweis zum Ergebnis (Edition): Sperre vor dem Ergebnis und Hinweis in Ergebnis und Bericht */
+.gate{border-left:6px solid var(--line)}
+.gate .ack{align-self:flex-start}
+.rnote{margin:0;padding:8px 12px;border-left:3px solid var(--line);background:var(--surface);border-radius:0 var(--r,8px) var(--r,8px) 0;color:var(--muted);font-size:.9rem;max-width:72ch}
+.rnote .ref{display:block;margin-top:4px}
 .timeline{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
 .timeline div{display:grid;grid-template-columns:6.5rem 1fr;gap:12px;padding:10px 14px;border-top:1px solid var(--line)}
 .timeline div:first-child{border-top:0}
@@ -561,12 +566,13 @@ div.interim p{flex:1 1 260px;margin:0}
   body.print-exec .printdoc .efr{font-size:9pt}
   body.print-exec .printdoc .kv dt{hyphens:auto}
   body.print-exec .ptab tr{break-inside:avoid}
+  body.print-exec .printdoc .rnote{font-size:8.5pt;padding:4px 10px;break-inside:avoid}
   @page{size:A4;margin:14mm 15mm}
 }
 </style>
 </head>
 <body>
-<div class="topbar"><div class="inner"><span><a href="https://nisg-meldekompass.at" target="_blank" rel="noopener noreferrer"><strong>nisg-meldekompass.at</strong></a></span><span>NISG 2026 MeldeKompass · Version 1.2.1 · Stand 31.10.2026</span></div></div>
+<div class="topbar"><div class="inner"><span><a href="https://nisg-meldekompass.at" target="_blank" rel="noopener noreferrer"><strong>nisg-meldekompass.at</strong></a></span><span>NISG 2026 MeldeKompass · Version 1.2.2 · Stand 03.12.2026</span></div></div>
 <div class="wrap">
   <header>
     <span class="eyebrow">NIS2 · NISV 2026 · DVO (EU) 2024/2690</span>
@@ -577,6 +583,7 @@ div.interim p{flex:1 1 260px;margin:0}
   </header>
 
   <main id="app"></main>
+  <template id="ergebnis-hinweis"></template>
 
   <details class="tree" id="treebox" open hidden>
     <summary><h2>Der ganze Baum auf einen Blick</h2></summary>
@@ -601,9 +608,9 @@ div.interim p{flex:1 1 260px;margin:0}
           <li><strong>Widerruf</strong> nur nach einer Frühwarnung oder Meldung und vor dem Abschlussbericht, nur einmal. Er schließt den Vorfall ohne weitere Berichtspflichten ab.</li>
           <li><strong>Wochenende:</strong> Die Fristen laufen auch am Wochenende, selbst wenn die Dienste dann nicht angeboten werden (FAQ des Bundesamts zu Meldungen, Stand 25.09.2026).</li>
           <li><strong>Andere Mitgliedstaaten:</strong> Die Meldung in Österreich erfüllt Meldepflichten in anderen Mitgliedstaaten nicht automatisch; selbst prüfen (FAQ des Bundesamts zu Meldungen, Stand 25.09.2026).</li>
-          <li><strong>Öffentliche Verwaltung:</strong> Laut Bundesamt wird an einer Anbindung über den Portalverbund gearbeitet; sie soll zeitnah nach dem 1. Oktober 2026 verfügbar sein. Den aktuell verfügbaren Zugangsweg vorab prüfen. Die Informationen des Bundesamts können sich kurzfristig ändern.</li>
+          <li><strong>Öffentliche Verwaltung:</strong> Das Meldeportal steht auch über den Portalverbund zur Verfügung. Der Zugang ist vorab einzurichten: „NIS2 Services“ im eigenen Portal hinzufügen, Name der Einrichtung, Kennziffer des Unternehmensregisters (KUR) und Participant-ID des Portals an nis2services@bundesamt-cybersicherheit.gv.at übermitteln und die Zugriffsberechtigung abwarten. Die Informationen des Bundesamts können sich kurzfristig ändern.</li>
         </ul>
-        <p class="note">Quelle: <a href="https://www.bundesamt-cybersicherheit.gv.at/303/meldepflicht-und-fristen.html" target="_blank" rel="noopener noreferrer">Bundesamt für Cybersicherheit, Meldepflicht und Fristen</a>, Stand 05.10.2026.</p></section>
+        <p class="note">Quelle: <a href="https://www.bundesamt-cybersicherheit.gv.at/303/meldepflicht-und-fristen.html" target="_blank" rel="noopener noreferrer">Bundesamt für Cybersicherheit, Meldepflicht und Fristen</a>, Stand 01.12.2026.</p></section>
       <section><h3>Anwendungsbereich</h3>
         <p>Das Werkzeug richtet sich an Einrichtungen, die als wesentliche oder wichtige Einrichtung unter das NISG 2026 fallen (§ 24). Ob das zutrifft, prüft es nicht. Die Meldepflicht betrifft die gesamte Einrichtung. Die Sektoren werden aus der Vorbereitung vorausgewählt; nach ihnen richten sich die besonderen Kriterien der DVO und die zuständigen CSIRTs. Die Kriterien des § 5 NISV gelten für alle Einrichtungen, auch für jene, die nur unter die DVO fallen.</p></section>
       <section><h3>Verschlüsselte Kommunikation</h3>
@@ -616,10 +623,10 @@ div.interim p{flex:1 1 260px;margin:0}
       <section><h3>Quellen</h3>
         <ul><li><a href="https://www.ris.bka.gv.at/eli/bgbl/I/2025/94" target="_blank" rel="noopener noreferrer">NISG 2026, BGBl. I Nr. 94/2025 (RIS)</a></li>
         <li><a href="https://www.ris.bka.gv.at/eli/bgbl/II/2026/290" target="_blank" rel="noopener noreferrer">NISV 2026, BGBl. II Nr. 290/2026 (RIS)</a></li>
-        <li><a href="http://data.europa.eu/eli/reg_impl/2024/2690/oj" target="_blank" rel="noopener noreferrer">Durchführungsverordnung (EU) 2024/2690 (EUR-Lex)</a></li>
+        <li><a href="https://data.europa.eu/eli/reg_impl/2024/2690/oj" target="_blank" rel="noopener noreferrer">Durchführungsverordnung (EU) 2024/2690 (EUR-Lex)</a></li>
         <li><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10002665" target="_blank" rel="noopener noreferrer">UWG, BGBl. Nr. 448/1984 (RIS)</a></li>
         <li><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20012537" target="_blank" rel="noopener noreferrer">IFG, BGBl. I Nr. 5/2024 (RIS)</a></li>
-        <li><a href="http://data.europa.eu/eli/dir/2016/943/oj" target="_blank" rel="noopener noreferrer">Richtlinie (EU) 2016/943 (EUR-Lex)</a></li>
+        <li><a href="https://data.europa.eu/eli/dir/2016/943/oj" target="_blank" rel="noopener noreferrer">Richtlinie (EU) 2016/943 (EUR-Lex)</a></li>
         <li><a href="https://www.bundesamt-cybersicherheit.gv.at/303/meldepflicht-und-fristen.html" target="_blank" rel="noopener noreferrer">Bundesamt für Cybersicherheit: Meldepflicht und Fristen</a></li>
         <li><a href="https://www.bundesamt-cybersicherheit.gv.at/faq/meldungen.html" target="_blank" rel="noopener noreferrer">Bundesamt für Cybersicherheit: FAQ zu Meldungen</a></li>
         <li><a href="https://nim.services.usp.gv.at/at.gv.brz.nis2-public-p/nis2gvat/incidentsOverview/" target="_blank" rel="noopener noreferrer">NIS-Meldeportal im USP</a></li></ul></section>
@@ -630,7 +637,7 @@ div.interim p{flex:1 1 260px;margin:0}
     <summary>Über dieses Werkzeug, rechtliche Hinweise und Datenschutz</summary>
     <div class="cols">
       <section><h3>Versionsstand</h3>
-        <p>NISG 2026 MeldeKompass, Version 1.2.1, Stand 31.10.2026. Rechtsstand siehe „Meldewege, Fristen und Rechtsstand“.</p></section>
+        <p>NISG 2026 MeldeKompass, Version 1.2.2, Stand 03.12.2026. Rechtsstand siehe „Meldewege, Fristen und Rechtsstand“.</p></section>
       <section><h3>Autor und Kontakt</h3>
         <p>Der MeldeKompass wird von Thomas Eder entwickelt und gepflegt. Rückmeldungen und Fragen gerne per E-Mail:</p>
         <ul><li>Website: <a href="https://nisg-meldekompass.at" target="_blank" rel="noopener noreferrer">nisg-meldekompass.at</a></li>
@@ -668,7 +675,7 @@ div.interim p{flex:1 1 260px;margin:0}
 </div>
 <footer class="sitefoot"><div class="inner">
   <span><strong>© 2026 Thomas Eder</strong> · kostenlos nutzbar, ohne Gewährleistung</span>
-  <span>Version 1.2.1 · Stand 31.10.2026 · <a href="https://nisg-meldekompass.at" target="_blank" rel="noopener noreferrer">nisg-meldekompass.at</a> · <a href="mailto:kontakt@nisg-meldekompass.at">Feedback: kontakt@nisg-meldekompass.at</a> · <a href="#impressum">Impressum</a></span>
+  <span>Version 1.2.2 · Stand 03.12.2026 · <a href="https://nisg-meldekompass.at" target="_blank" rel="noopener noreferrer">nisg-meldekompass.at</a> · <a href="mailto:kontakt@nisg-meldekompass.at">Feedback: kontakt@nisg-meldekompass.at</a> · <a href="#impressum">Impressum</a></span>
   <p class="sub">Orientierungshilfe zu NISG 2026, NISV 2026 und DVO (EU) 2024/2690. Keine Rechtsberatung. Läuft vollständig lokal, Daten bleiben im gewählten Ordner.</p>
 </div></footer>
 <script>
@@ -691,13 +698,13 @@ const LAW_SRC = {
   ifg:{def:true, name:"IFG", cover:"§ 6, Geheimhaltung",
     full:"Informationsfreiheitsgesetz – IFG, BGBl. I Nr. 5/2024, Fassung vom 12.10.2026", url:"https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20012537", link:"RIS"},
   dvo:{name:"DVO (EU) 2024/2690", cover:"Art. 3 bis 14",
-    full:"Durchführungsverordnung (EU) 2024/2690 der Kommission vom 17.10.2024, ABl. L vom 18.10.2024", url:"http://data.europa.eu/eli/reg_impl/2024/2690/oj", link:"EUR-Lex"},
+    full:"Durchführungsverordnung (EU) 2024/2690 der Kommission vom 17.10.2024, ABl. L vom 18.10.2024", url:"https://data.europa.eu/eli/reg_impl/2024/2690/oj", link:"EUR-Lex"},
   rl:{def:true, name:"Richtlinie (EU) 2016/943", cover:"Art. 2 Nr. 1, Begriff „Geschäftsgeheimnis“",
-    full:"Richtlinie (EU) 2016/943 des Europäischen Parlaments und des Rates vom 08.06.2016 (Geschäftsgeheimnisse), ABl. L 157 vom 15.06.2016", url:"http://data.europa.eu/eli/dir/2016/943/oj", link:"EUR-Lex"},
+    full:"Richtlinie (EU) 2016/943 des Europäischen Parlaments und des Rates vom 08.06.2016 (Geschäftsgeheimnisse), ABl. L 157 vom 15.06.2016", url:"https://data.europa.eu/eli/dir/2016/943/oj", link:"EUR-Lex"},
   erl:{aid:true, name:"Erläuterungen zur NISV 2026", cover:"Auszüge zu §§ 5 bis 7, Auslegungshilfe",
     full:"Erläuterungen zur NISV 2026, Stand 02.10.2026 (Auslegungshilfe, nicht verbindlich)"},
   erwgr:{aid:true, name:"Erwägungsgründe der DVO (EU) 2024/2690", cover:"ErwGr 16 und 33, Auslegungshilfe",
-    full:"Erwägungsgründe der Durchführungsverordnung (EU) 2024/2690 (Auslegungshilfe, nicht verbindlich)", url:"http://data.europa.eu/eli/reg_impl/2024/2690/oj", link:"EUR-Lex"}
+    full:"Erwägungsgründe der Durchführungsverordnung (EU) 2024/2690 (Auslegungshilfe, nicht verbindlich)", url:"https://data.europa.eu/eli/reg_impl/2024/2690/oj", link:"EUR-Lex"}
 };
 const LAW = {
   "nisg-3":{src:"nisg", ref:"§ 3 NISG 2026", t:[
@@ -981,8 +988,8 @@ const FAQ_NISV5_URL = "https://www.bundesamt-cybersicherheit.gv.at/faq/erheblich
 const FAQ_NISV7_URL = "https://www.bundesamt-cybersicherheit.gv.at/faq/wiederholte-cybersicherheitsvorfaelle.html";
 /* Frist am Wochenende laut FAQ des Bundesamts (Meldungen, Stand 25.09.2026); Feiertage nennt die FAQ nicht, sie betreffen hier nur die Berechnung */
 const WEEKEND_NOTE = "Die Stundenfristen laufen auch am Wochenende, selbst wenn die Einrichtung ihre Dienste dann nicht anbietet: Sie knüpfen an die Kenntnis des erheblichen Vorfalls an (§ 34 Abs. 2 Z 1 NISG 2026, FAQ des Bundesamts zu Meldungen). Das Werkzeug rechnet alle Fristen durchgehend, auch über Feiertage. Die Pflicht lautet jeweils „unverzüglich“, die Stunden sind die Obergrenze.";
-/* Zugang der öffentlichen Verwaltung zum Meldeportal (Stand der Bundesamt-Seite: 05.10.2026) */
-const VERW_NOTE = `Hinweis für Einrichtungen der öffentlichen Verwaltung: Laut Bundesamt wird an einer Anbindung an das Meldeportal über den Portalverbund gearbeitet; sie soll zeitnah nach dem 1. Oktober 2026 verfügbar sein (Stand 05.10.2026). Den aktuell verfügbaren Zugangsweg vorab prüfen und mit dem GovCERT klären, welcher Weg bis dahin gilt. Die Informationen des Bundesamts können sich kurzfristig ändern: ${extLink(MELDEFRISTEN_URL, "Meldepflicht und Fristen")}.`;
+/* Zugang der öffentlichen Verwaltung zum Meldeportal (Bundesamt, „Meldepflicht und Fristen“, Abschnitt „NIS2 Services über Portalverbund“, Stand 01.12.2026) */
+const VERW_NOTE = `Hinweis für Einrichtungen der öffentlichen Verwaltung: Das Meldeportal (Anwendung „NIS2 Services“) steht auch über den Portalverbund zur Verfügung. Der Zugang ist vorab einzurichten: „NIS2 Services“ im eigenen Portal mit den entsprechenden Rollen und der Kennziffer des Unternehmensregisters (KUR) der Einrichtung hinzufügen, dann Name der Einrichtung, KUR und Participant-ID des Portals an nis2services@bundesamt-cybersicherheit.gv.at übermitteln. Ohne KUR zuerst in das Ergänzungsregister für sonstige Betroffene eintragen. Nach einer Validierung folgen die Zugriffsberechtigung und eine Benachrichtigung per E-Mail (Stand 01.12.2026). Ist der Zugang noch nicht eingerichtet, mit dem GovCERT klären, welcher Weg bis dahin gilt. Die Informationen des Bundesamts können sich kurzfristig ändern: ${extLink(MELDEFRISTEN_URL, "Meldepflicht und Fristen")}.`;
 
 const TYPES = [
   // Sektoren mit Kriterien nach § 5 NISV
@@ -1301,7 +1308,7 @@ const ALSO = [
            V0001_<Datum>.txt                    je Speicherung eine neue Datei
    Jede Datei ist lesbarer Text mit einem maschinenlesbaren Block am Ende.
    ===================================================================== */
-const TOOL = {name:"NISG 2026 MeldeKompass", version:"1.2.1", date:"31.10.2026", copyright:"© 2026 Thomas Eder"};
+const TOOL = {name:"NISG 2026 MeldeKompass", version:"1.2.2", date:"03.12.2026", copyright:"© 2026 Thomas Eder"};
 const DATA_DIR = "NIS-Daten";
 const MARK_START = "### MASCHINENLESBARE DATEN – BITTE NICHT VERÄNDERN ###";
 const MARK_END = "### ENDE DER DATEN ###";
@@ -1666,9 +1673,13 @@ const actCls = t => "at-"+(ACTCLS[t]||"sonst");
 const secLabel = id => T[id].label===T[id].sector ? T[id].sector : `${T[id].sector} / ${T[id].label}`;
 let gnote = "";                 // Anmerkung zum Ergebnis
 let stepsDone = {};             // erledigte Schritte (nur Vorfall)
+/* Hinweis zum Ergebnis je Edition (src/editionen/<id>/ergebnis_hinweis.html, leer = ohne). Ist er gesetzt, erscheint das Ergebnis
+   erst nach der Bestätigung. resAck: Zeitpunkt der Bestätigung, gilt bis „Neu beginnen“ und wird mit dem Vorfall gespeichert. */
+const RESULT_NOTE = (document.getElementById("ergebnis-hinweis")?.innerHTML || "").trim();
+let resAck = null;
 
 function resetCheck(prefill){
-  path=[]; cur="qs"; prevAns={}; qnotes={}; gnote=""; stepsDone={}; selUnclear=false;
+  path=[]; cur="qs"; prevAns={}; qnotes={}; gnote=""; stepsDone={}; selUnclear=false; resAck=null;
   sel = new Set(prefill && profile?.types?.length ? profile.types.filter(id=>T[id]) : []);
   TE = nowMin(); TF = null; TM = null; rep = {}; mgmt = {}; docu = {}; actions = []; actEdit = null;
 }
@@ -1708,6 +1719,7 @@ function rel(d){
   const m=Math.floor(ms/60000), dd=Math.floor(m/1440), hh=Math.floor(m%1440/60), mm=m%60;
   return {t: dd? `noch ${dd} Tg. ${hh} Std.` : `noch ${hh} Std. ${mm} Min.`, over:false};
 }
+/* items sind reiner Text (auch Angaben aus der Vorbereitung); stepItems maskiert sie, Text und Kalender übernehmen sie unverändert */
 function stepData(mode){
   const trust = sel.has("trust"), base = fristBase();
   const fw = new Date(+base + 24*H);
@@ -1784,7 +1796,7 @@ function stepItems(mode){
     const chk = tracked ? `<label class="done"><input type="checkbox" id="done-${s.key}" data-step="${s.key}" ${done?"checked":""}> Erledigt${done?` <span class="ref">${fmt(new Date(done))}</span>`:""}</label>` : "";
     return `<li class="${done?"isdone":""}"><div class="sh"><span class="sl">${s.label}</span><h4>${s.title}</h4></div>
       <div class="due">${due}</div>
-      <ul>${s.items.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <ul>${s.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
       ${s.warn?`<p class="swarn">${s.warn}</p>`:""}${s.note?`<p class="note">${s.note}</p>`:""}${s.forms?`<p class="flinks">Nur bei Ausfall des Portals: ${formLinks(s.forms)}</p>`:""}<span class="ref">${s.ref}</span>${chk}</li>`;
   }).join("");
 }
@@ -2142,6 +2154,16 @@ function checkHTML(){
       ${trailHTML()}
     </div>`;
   }
+  /* Hinweis zum Ergebnis (Edition): erst bestätigen, dann das Ergebnis. Die Karte ist neutral gefärbt, damit sie das Ergebnis nicht verrät. */
+  if(RESULT_NOTE && !resAck) return `<div class="card gate">
+    <span class="eyebrow">Prüfung abgeschlossen</span>
+    <h2>Hinweis zum Ergebnis</h2>
+    <p>${RESULT_NOTE}</p>
+    <label class="opt ack" for="res-ack-box"><input type="checkbox" id="res-ack-box"><span>Ich habe den Hinweis gelesen und nehme ihn zur Kenntnis.</span></label>
+    <div class="answers"><button type="button" class="btn" id="res-ack" disabled>Ergebnis anzeigen</button></div>
+    <div class="tools"><button type="button" class="link" id="back">Eine Frage zurück</button><button type="button" class="link" id="reset">Neu beginnen</button></div>
+    ${trailHTML()}
+  </div>`;
   const r = R[cur]();
   const hits = path.filter(p=>p.ans==="Ja" && isCrit(p.id));
   const trig = cur==="r_report" && hits.length ? `<div class="trig"><p>Erfüllte Kriterien (${hits.length}):</p><ul>${hits.map(p=>`<li><strong>${val(node(p.id).short)}</strong> <span class="ref">${val(node(p.id).ref)}</span>${qnotes[p.id]?`<span class="tnote">${esc(qnotes[p.id])}</span>`:""}</li>`).join("")}</ul>${lawBoxes(lawNorm(hits.flatMap(p=>lawKeys(node(p.id)))), "Wortlaut der erfüllten Kriterien")}</div>` : "";
@@ -2156,7 +2178,8 @@ function checkHTML(){
   const showGuide = cur==="r_report" || cur==="r_unclear";
   return `<div class="card result ${r.tone}">
     <span class="verdict">${r.verdict}</span>
-    <h2>${r.title}</h2>
+    <h2 id="res-title" tabindex="-1">${r.title}</h2>
+    ${RESULT_NOTE ? `<p class="rnote">${RESULT_NOTE} <span class="ref">Zur Kenntnis genommen am ${fmt(new Date(resAck))}</span></p>` : ""}
     ${trig}
     ${earlyHTML()}
     <p>${r.lead}</p>
@@ -2531,7 +2554,8 @@ function incState(){
     path: path.map(p=>({id:p.id, ans:p.ans, unclear:!!p.unclear})),
     cur, qnotes: {...qnotes}, gnote: gnote||"", stepsDone: {...stepsDone},
     docu: {...docu}, rep: clone(rep), mgmt: {...mgmt}, actions: actions.map(a=>({...a})),
-    result: cur.startsWith("r_") ? cur : null
+    result: cur.startsWith("r_") ? cur : null,
+    ...(resAck ? {resAck} : {})
   };
 }
 const contentKey = () => stable(incState());
@@ -2552,7 +2576,7 @@ function loadState(d){
   if(!valid){ cur = "qs"; path = []; }
   prevAns = {};
   qnotes = {...(d.qnotes||{})}; delete qnotes.q0;
-  gnote = d.gnote||""; stepsDone = {...(d.stepsDone||{})};
+  gnote = d.gnote||""; stepsDone = {...(d.stepsDone||{})}; resAck = d.resAck||null;
   TE = d.te ? new Date(d.te) : d.t0 ? new Date(d.t0) : nowMin();
   TF = d.tf ? new Date(d.tf) : (d.tf===undefined && d.t0 && d.result==="r_report") ? new Date(d.t0) : null;
   TM = d.tm ? new Date(d.tm) : null;
@@ -2668,9 +2692,9 @@ async function downloadVersion(n){
 
 /* Protokoll aus einem gespeicherten Stand erzeugen, ohne den Editor zu verändern */
 function withState(d, fn){
-  const keep = {inc, sel, selUnclear, path, cur, qnotes, gnote, stepsDone, TE, TF, TM, stepMode, docu, rep, mgmt, actions};
+  const keep = {inc, sel, selUnclear, path, cur, qnotes, gnote, stepsDone, resAck, TE, TF, TM, stepMode, docu, rep, mgmt, actions};
   try{ loadState(d); stepMode = cur==="r_report"?"report":cur==="r_unclear"?"unclear":null; return fn(); }
-  finally{ ({inc, sel, selUnclear, path, cur, qnotes, gnote, stepsDone, TE, TF, TM, stepMode, docu, rep, mgmt, actions} = keep); }
+  finally{ ({inc, sel, selUnclear, path, cur, qnotes, gnote, stepsDone, resAck, TE, TF, TM, stepMode, docu, rep, mgmt, actions} = keep); }
 }
 function protocolText(n, d){
   const lines = [];
@@ -2683,6 +2707,7 @@ function protocolText(n, d){
     ``, `Sachverhalt:`, inc.desc||"–", ``);
   lines.push(`Incident Manager: ${docu.im||"–"}`, `Dokumentationsverantwortliche/r: ${docu.doku||"–"}`, `Interne Referenz: ${docu.ref||"–"}`, `Weitere Beteiligte: ${(docu.beteiligte||"–").replace(/\n/g,"\n  ")}`, ``);
   lines.push(`Ergebnis: ${cur.startsWith("r_")?RESULTSHORT[cur]:"Prüfung nicht abgeschlossen"}`);
+  if(RESULT_NOTE && resAck && cur.startsWith("r_")) lines.push(`Hinweis zum Ergebnis zur Kenntnis genommen: ${fmt(new Date(resAck))}`);
   const hits = path.filter(p=>isCrit(p.id) && p.ans==="Ja");
   if(hits.length) lines.push(`Erfüllte Kriterien: ${hits.map(p=>val(node(p.id).short)).join("; ")}`);
   const cf = conflict();
@@ -3163,6 +3188,7 @@ function printDocHTML(){
   return `<article class="execdoc printdoc ${r?r.tone:""}" aria-label="${isInc?"Vorfallbericht":"Bericht zur Prüfung der Meldepflicht"}">
     ${head}
     ${verdict}
+    ${r && RESULT_NOTE ? `<p class="rnote">${RESULT_NOTE}${resAck ? ` <span class="ref">Zur Kenntnis genommen am ${esc(fmt(new Date(resAck)))}</span>` : ""}</p>` : ""}
     ${sec("Begründung", why)}
     ${isInc ? `<div class="ecols">${sec("Eckdaten", facts)}${sec("Berichtspflichten", fr)}</div>` : ""}
     ${isInc ? sec("Sachverhalt", `<p>${nl2br(inc.desc||"–")}</p>`) : ""}
@@ -3514,14 +3540,16 @@ document.addEventListener("click", e=>{
   if(b.dataset.ans){ go(b.dataset.ans, b.dataset.to); }
   else if(b.id==="back"){ stepBack(); }
   else if(b.id==="finish"){ finish(); }
-  else if(b.id==="reset"){ path=[]; cur="qs"; prevAns={}; selUnclear=false; qnotes={}; gnote=""; sel=new Set(profile?.types?.filter(k=>T[k])||[]); }
+  else if(b.id==="reset"){ path=[]; cur="qs"; prevAns={}; selUnclear=false; qnotes={}; gnote=""; resAck=null; sel=new Set(profile?.types?.filter(k=>T[k])||[]); }
   else if(b.id==="early"){ cur = evaluate(); }
+  else if(b.id==="res-ack"){ if(!$("res-ack-box")?.checked) return; resAck = new Date().toISOString(); }
   else if(b.id==="resume"){ const r=remaining(); cur = r[0] || "q10"; }
   else if(b.dataset.jumpq){ jumpTo(b.dataset.jumpq); }
   else if(b.dataset.jump!==undefined){ const p = path[+b.dataset.jump]; if(p) jumpTo(p.id); }
   else return;
   renderCheck(); scrollToCheck(); markDirty();
   if(view==="incident"){ renderRepForm(); refreshRtext(); refreshExec(); }
+  if(b.id==="res-ack") $("res-title")?.focus({preventScroll:true});
 });
 async function takeOverLock(){
   await acquireLock(incId, true);
@@ -3547,6 +3575,7 @@ document.addEventListener("change", e=>{
   if(plRej[i.id]){ plShow(i.id, true); return; }
   if(i.id==="st-import" && i.files?.length){ importFolder(i.files); return; }
   if(i.id==="ty-unclear"){ selUnclear=i.checked; refreshQs(); markDirty(); return; }
+  if(i.id==="res-ack-box"){ const b=$("res-ack"); if(b) b.disabled=!i.checked; return; }
   if(i.closest("#typeform") && i.dataset.type){
     if(i.checked) sel.add(i.value); else sel.delete(i.value);
     refreshQs(); markDirty(); return;

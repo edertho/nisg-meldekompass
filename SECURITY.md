@@ -14,4 +14,4 @@ Bitte keine echten Vorfalldaten und keine personenbezogenen Daten mitsenden.
 
 ## Unterstützte Version
 
-Korrekturen gibt es für die jeweils aktuelle Version. Aktuell ist Version 1.2.1 vom 31.10.2026.
+Korrekturen gibt es für die jeweils aktuelle Version. Aktuell ist Version 1.2.2 vom 03.12.2026.
